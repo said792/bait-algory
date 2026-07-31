@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- يظهر تحت أيقونة التطبيق -->
+    <string name="app_name">بيت الجورى</string>
+
+    <!-- يظهر داخل التطبيق -->
+    <string name="title_activity_main">Bait Al Gory</string>
+
+    <!-- Package -->
+    <string name="package_name">com.baitalgory.app</string>
+
+    <!-- URL Scheme -->
+    <string name="custom_url_scheme">com.baitalgory.app</string>
+
+</resources>
