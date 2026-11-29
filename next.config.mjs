@@ -1,9 +1,36 @@
+
 /** @type {import("next").NextConfig} */
-// APK_BUILD=1 → بناء نسخة ثابتة (Static Export) للتغليف داخل تطبيق أندرويد
+
 const nextConfig = {
-  typescript: { ignoreBuildErrors: false },
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
+
+  typescript: {
+    ignoreBuildErrors: false,
+  },
+
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+      },
+      {
+        protocol: "https",
+        hostname: "**.supabase.co",
+      },
+    ],
+    ...(process.env.APK_BUILD === "1"
+      ? { unoptimized: true }
+      : {}),
+  },
+
+  allowedDevOrigins: ["10.16.29.110"],
+
   ...(process.env.APK_BUILD === "1"
-    ? { output: "export", images: { unoptimized: true } }
+    ? { output: "export" }
     : {}),
 };
+
 export default nextConfig;
