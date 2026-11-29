@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Header from "@/components/Header";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useCart } from "@/store/cart";
@@ -24,13 +23,12 @@ export default function CheckoutPage() {
   // لو السلة فاضية
   if (items.length === 0) {
     return (
-      <main className="min-h-screen bg-base pt-28 pb-20 flex items-center justify-center">
-        <Header />
+      <main className="min-h-screen bg-[#0f172a] pt-28 pb-20 flex items-center justify-center">
         <div className="text-center">
           <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-amber-500/10 text-amber-500 mb-6">
             <ShoppingBag size={40} />
           </div>
-          <h1 className="text-2xl font-bold text-body mb-4">سلة المشتريات فارغة</h1>
+          <h1 className="text-2xl font-bold text-white mb-4">سلة المشتريات فارغة</h1>
           <Link 
             href="/products" 
             className="inline-block px-6 py-3 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl transition"
@@ -91,7 +89,7 @@ export default function CheckoutPage() {
       }
 
       clearCart();
-      toast.success("تم استلام طلبك بنجاح ✅");
+      toast.success("تم استلام طلبك بنجاح");
       router.push("/checkout/success");
     } catch (error: any) {
       console.error("Checkout Error:", error);
@@ -104,17 +102,16 @@ export default function CheckoutPage() {
   };
 
   return (
-    <main className="min-h-screen bg-base pt-28 pb-20">
-      <Header />
+    <main className="min-h-screen bg-[#0f172a] pt-28 pb-20">
       <div className="container mx-auto px-4 max-w-7xl">
         
         {/* عنوان الصفحة ورابط العودة */}
         <div className="flex items-center gap-4 mb-10">
-          <Link href="/cart" className="p-3 bg-hover-soft hover:bg-hover rounded-full border border-line transition group">
-            <ChevronLeft className="text-gray-400 group-hover:text-body" size={24} />
+          <Link href="/cart" className="p-3 bg-white/5 hover:bg-white/10 rounded-full border border-white/10 transition group">
+            <ChevronLeft className="text-gray-400 group-hover:text-white" size={24} />
           </Link>
           <div>
-            <h1 className="text-3xl font-black text-body">إتمام الطلب</h1>
+            <h1 className="text-3xl font-black text-white">إتمام الطلب</h1>
             <p className="text-gray-400 text-sm">يرجى إكمال بيانات التوصيل بدقة</p>
           </div>
         </div>
@@ -123,13 +120,13 @@ export default function CheckoutPage() {
           
           {/* ---------------- نموذج البيانات (الجزء الأكبر) ---------------- */}
           <div className="lg:col-span-2">
-            <div className="bg-raised/50 backdrop-blur-md border border-line rounded-3xl p-6 md:p-8 shadow-2xl">
+            <div className="bg-[#1e293b]/50 backdrop-blur-md border border-white/10 rounded-3xl p-6 md:p-8 shadow-2xl">
               
-              <div className="flex items-center gap-3 mb-6 pb-4 border-b border-line">
+              <div className="flex items-center gap-3 mb-6 pb-4 border-b border-white/10">
                 <div className="p-2 bg-amber-500/10 rounded-lg text-amber-500">
                   <MapPin size={20} />
                 </div>
-                <h2 className="text-xl font-bold text-body">بيانات الشحن والتواصل</h2>
+                <h2 className="text-xl font-bold text-white">بيانات الشحن والتواصل</h2>
               </div>
               
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -145,7 +142,7 @@ export default function CheckoutPage() {
                         required
                         value={shippingInfo.name}
                         onChange={(e) => setShippingInfo({ ...shippingInfo, name: e.target.value })}
-                        className="w-full bg-deep border border-line rounded-2xl px-4 py-3.5 pr-12 text-body placeholder-gray-600 outline-none focus:border-amber-500/50 focus:ring-1 focus:ring-amber-500/50 transition-all duration-300"
+                        className="w-full bg-[#0b1120] border border-white/10 rounded-2xl px-4 py-3.5 pr-12 text-white placeholder-gray-600 outline-none focus:border-amber-500/50 focus:ring-1 focus:ring-amber-500/50 transition-all duration-300"
                         placeholder="مثال: محمد أحمد علي"
                       />
                     </div>
@@ -161,7 +158,7 @@ export default function CheckoutPage() {
                         required
                         value={shippingInfo.phone}
                         onChange={(e) => setShippingInfo({ ...shippingInfo, phone: e.target.value })}
-                        className="w-full bg-deep border border-line rounded-2xl px-4 py-3.5 pr-12 text-body placeholder-gray-600 outline-none focus:border-amber-500/50 focus:ring-1 focus:ring-amber-500/50 transition-all duration-300"
+                        className="w-full bg-[#0b1120] border border-white/10 rounded-2xl px-4 py-3.5 pr-12 text-white placeholder-gray-600 outline-none focus:border-amber-500/50 focus:ring-1 focus:ring-amber-500/50 transition-all duration-300"
                         placeholder="01xxxxxxxxx"
                       />
                     </div>
@@ -177,7 +174,7 @@ export default function CheckoutPage() {
                         rows={3}
                         value={shippingInfo.address}
                         onChange={(e) => setShippingInfo({ ...shippingInfo, address: e.target.value })}
-                        className="w-full bg-deep border border-line rounded-2xl px-4 py-3.5 pr-12 text-body placeholder-gray-600 outline-none focus:border-amber-500/50 focus:ring-1 focus:ring-amber-500/50 transition-all duration-300 resize-none"
+                        className="w-full bg-[#0b1120] border border-white/10 rounded-2xl px-4 py-3.5 pr-12 text-white placeholder-gray-600 outline-none focus:border-amber-500/50 focus:ring-1 focus:ring-amber-500/50 transition-all duration-300 resize-none"
                         placeholder="اسم الشارع، رقم المبنى، المنطقة، المدينة..."
                       />
                     </div>
@@ -210,8 +207,8 @@ export default function CheckoutPage() {
 
           {/* ---------------- ملخص الطلب (الجزء الجانبي) ---------------- */}
           <div className="lg:col-span-1">
-            <div className="bg-raised/50 backdrop-blur-md border border-line rounded-3xl p-6 sticky top-28 shadow-2xl">
-              <h2 className="text-xl font-bold text-body mb-6 pb-4 border-b border-line flex items-center gap-2">
+            <div className="bg-[#1e293b]/50 backdrop-blur-md border border-white/10 rounded-3xl p-6 sticky top-28 shadow-2xl">
+              <h2 className="text-xl font-bold text-white mb-6 pb-4 border-b border-white/10 flex items-center gap-2">
                 <ShoppingBag size={20} className="text-amber-500" />
                 ملخص الطلب
               </h2>
@@ -219,13 +216,13 @@ export default function CheckoutPage() {
               {/* قائمة المنتجات */}
               <div className="space-y-4 max-h-100 overflow-y-auto mb-6 pr-2 custom-scrollbar">
                 {items.map((item) => (
-                  <div key={item.id} className="flex gap-3 justify-between items-center p-3 bg-deep rounded-xl border border-line-soft">
+                  <div key={item.id} className="flex gap-3 justify-between items-center p-3 bg-[#0b1120] rounded-xl border border-white/5">
                     <div className="flex gap-3">
-                      <div className="w-14 h-14 bg-raised rounded-lg border border-line overflow-hidden relative shrink-0">
+                      <div className="w-14 h-14 bg-[#1e293b] rounded-lg border border-white/10 overflow-hidden relative shrink-0">
                           {item.image && <img src={item.image} className="w-full h-full object-cover" />}
                       </div>
                       <div className="flex flex-col justify-center">
-                          <p className="font-semibold text-body text-sm line-clamp-1">{item.name}</p>
+                          <p className="font-semibold text-white text-sm line-clamp-1">{item.name}</p>
                           <p className="text-gray-500 text-xs">الكمية: {item.quantity}</p>
                       </div>
                     </div>
@@ -237,10 +234,10 @@ export default function CheckoutPage() {
               </div>
 
               {/* التفاصيل المالية */}
-              <div className="space-y-3 pt-4 border-t border-line">
+              <div className="space-y-3 pt-4 border-t border-white/10">
                 <div className="flex justify-between text-sm text-gray-400">
                   <span>عدد المنتجات</span>
-                  <span className="text-body font-medium">{items.length}</span>
+                  <span className="text-white font-medium">{items.length}</span>
                 </div>
                 <div className="flex justify-between items-end">
                   <span className="text-gray-300 font-medium">المجموع الكلي</span>

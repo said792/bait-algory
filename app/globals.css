@@ -4,61 +4,12 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* ============================================================
-   نظام الثيمات (Theme System) — الامين لصناعة النجف
-   البُعد الأول: data-palette  → ذهبي | زمردي | نحاسي | فضي
-   البُعد الثاني: data-mode   → dark | light
-   الافتراضي: dark + gold (الهوية الأصلية للمتجر)
-   ============================================================ */
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
-
-  /* --- ألوان الواجهة الأساسية (تتبع الوضع فاتح/غامق) --- */
-  --color-base: var(--base);
-  --color-deep: var(--deep);
-  --color-raised: var(--raised);
-  --color-abyss: var(--abyss);
-  --color-body: var(--body);
-  --color-dim: var(--dim);
-  --color-dim-strong: var(--dim-strong);
-  --color-dim-soft: var(--dim-soft);
-  --color-faint: var(--faint);
-  --color-line: var(--line);
-  --color-line-soft: var(--line-soft);
-  --color-line-strong: var(--line-strong);
-  --color-hover-soft: var(--hover-soft);
-  --color-hover: var(--hover);
-  --color-hover-strong: var(--hover-strong);
-  --color-glass: var(--glass);
-  --color-hero-tint: var(--hero-tint);
-
-  /* --- مقياس اللون المميز (يتبع الثيم المختار) --- */
-  --color-amber-50: var(--accent-50);
-  --color-amber-100: var(--accent-100);
-  --color-amber-200: var(--accent-200);
-  --color-amber-300: var(--accent-300);
-  --color-amber-400: var(--accent-400);
-  --color-amber-500: var(--accent-500);
-  --color-amber-600: var(--accent-600);
-  --color-amber-700: var(--accent-700);
-  --color-amber-800: var(--accent-800);
-  --color-amber-900: var(--accent-900);
-  --color-amber-950: var(--accent-950);
-
-  /* --- درجات الرمادي المستخدمة في نصوص الواجهة --- */
-  --color-gray-100: var(--body);
-  --color-gray-300: var(--dim-strong);
-  --color-gray-400: var(--dim);
-  --color-gray-500: var(--dim-soft);
-  --color-gray-600: var(--faint);
-  --color-gray-700: var(--line-strong);
-  --color-gray-800: var(--raised);
-
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -77,8 +28,7 @@
   --color-border: var(--border);
   --color-destructive: var(--destructive);
   --color-accent-foreground: var(--accent-foreground);
-  /* اللون المميز الأساسي = درجة 500 من الثيم المختار */
-  --color-accent: var(--accent-500);
+  --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
   --color-muted: var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -98,162 +48,73 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* ------------------------------------------------------------
-   1) الحياديات — الوضع الغامق (الافتراضي)
-   ------------------------------------------------------------ */
 :root {
-  --base: #0f172a;
-  --deep: #0b1120;
-  --raised: #1e293b;
-  --abyss: #020617;
-  --body: #f8fafc;
-  --dim: #94a3b8;
-  --dim-strong: #cbd5e1;
-  --dim-soft: #64748b;
-  --faint: #556074;
-  --line: rgba(255, 255, 255, 0.10);
-  --line-soft: rgba(255, 255, 255, 0.05);
-  --line-strong: rgba(255, 255, 255, 0.22);
-  --hover-soft: rgba(255, 255, 255, 0.05);
-  --hover: rgba(255, 255, 255, 0.10);
-  --hover-strong: rgba(255, 255, 255, 0.20);
-  --glass: rgba(255, 255, 255, 0.03);
-  --glass-hover: rgba(255, 255, 255, 0.08);
-  --glass-border: rgba(255, 255, 255, 0.06);
-  --shadow-tint: rgba(0, 0, 0, 0.5);
-  color-scheme: dark;
-
-  /* ثيم ذهبي (الافتراضي) */
-  --accent-50: #fffbeb;
-  --accent-100: #fef3c7;
-  --accent-200: #fde68a;
-  --accent-300: #fcd34d;
-  --accent-400: #fbbf24;
-  --accent-500: #f59e0b;
-  --accent-600: #d97706;
-  --accent-700: #b45309;
-  --accent-800: #92400e;
-  --accent-900: #78350f;
-  --accent-950: #451a03;
-  --hero-tint: #2b2149;
-}
-
-/* ------------------------------------------------------------
-   2) الحياديات — الوضع الفاتح
-   ------------------------------------------------------------ */
-:root[data-mode="light"] {
-  --base: #f8f5ef;
-  --deep: #efe9dc;
-  --raised: #ffffff;
-  --abyss: #ede4d3;
-  --body: #1f2937;
-  --dim: #5f6b7a;
-  --dim-strong: #414d5c;
-  --dim-soft: #77828f;
-  --faint: #98a1ad;
-  --line: rgba(31, 41, 55, 0.12);
-  --line-soft: rgba(31, 41, 55, 0.07);
-  --line-strong: rgba(31, 41, 55, 0.20);
-  --hover-soft: rgba(31, 41, 55, 0.05);
-  --hover: rgba(31, 41, 55, 0.08);
-  --hover-strong: rgba(31, 41, 55, 0.14);
-  --glass: rgba(255, 255, 255, 0.65);
-  --glass-hover: rgba(255, 255, 255, 0.95);
-  --glass-border: rgba(31, 41, 55, 0.08);
-  --shadow-tint: rgba(31, 41, 55, 0.15);
-  color-scheme: light;
-}
-
-/* ------------------------------------------------------------
-   3) الثيمات الملونة — تتحكم في اللون المميز (accent)
-   ------------------------------------------------------------ */
-:root[data-palette="emerald"] {
-  --accent-50: #ecfdf5;
-  --accent-100: #d1fae5;
-  --accent-200: #a7f3d0;
-  --accent-300: #6ee7b7;
-  --accent-400: #34d399;
-  --accent-500: #10b981;
-  --accent-600: #059669;
-  --accent-700: #047857;
-  --accent-800: #065f46;
-  --accent-900: #064e3b;
-  --accent-950: #022c22;
-  --hero-tint: #0c2b26;
-}
-
-:root[data-palette="copper"] {
-  --accent-50: #fbf5ef;
-  --accent-100: #f6e6d7;
-  --accent-200: #efcaa8;
-  --accent-300: #e7ab76;
-  --accent-400: #dd8a48;
-  --accent-500: #cd6f2b;
-  --accent-600: #b25a21;
-  --accent-700: #8f471d;
-  --accent-800: #73391c;
-  --accent-900: #5e2f19;
-  --accent-950: #331708;
-  --hero-tint: #2b190d;
-}
-
-:root[data-palette="mono"] {
-  --accent-50: #fafafa;
-  --accent-100: #f4f4f5;
-  --accent-200: #e4e4e7;
-  --accent-300: #d4d4d8;
-  --accent-400: #a1a1aa;
-  --accent-500: #8b8b96;
-  --accent-600: #52525b;
-  --accent-700: #3f3f46;
-  --accent-800: #27272a;
-  --accent-900: #18181b;
-  --accent-950: #09090b;
-  --hero-tint: #1d1d24;
-}
-
-/* تدرج الخلفية الدافئة للثيم في الوضع الفاتح */
-:root[data-mode="light"][data-palette="gold"]   { --hero-tint: #f3e9d2; }
-:root[data-mode="light"][data-palette="emerald"] { --hero-tint: #d7f0e4; }
-:root[data-mode="light"][data-palette="copper"]  { --hero-tint: #f6e4cd; }
-:root[data-mode="light"][data-palette="mono"]    { --hero-tint: #e8e8ec; }
-
-/* ------------------------------------------------------------
-   4) متغيرات shadcn/ui — مربوطة بنظام الثيمات
-   ------------------------------------------------------------ */
-:root {
-  --background: var(--base);
-  --foreground: var(--body);
-  --card: var(--raised);
-  --card-foreground: var(--body);
-  --popover: var(--raised);
-  --popover-foreground: var(--body);
-  --primary: var(--accent-500);
-  --primary-foreground: #ffffff;
-  --secondary: var(--hover);
-  --secondary-foreground: var(--body);
-  --muted: var(--hover-soft);
-  --muted-foreground: var(--dim);
-  --accent: var(--hover);
-  --accent-foreground: var(--body);
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
   --destructive: oklch(0.577 0.245 27.325);
-  --border: var(--line);
-  --input: var(--line);
-  --ring: var(--accent-500);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
   --radius: 0.625rem;
-  --sidebar: var(--raised);
-  --sidebar-foreground: var(--body);
-  --sidebar-primary: var(--accent-500);
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: var(--hover);
-  --sidebar-accent-foreground: var(--body);
-  --sidebar-border: var(--line);
-  --sidebar-ring: var(--accent-500);
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.205 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.205 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.922 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.704 0.191 22.216);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.556 0 0);
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
 }
 
 @layer base {
@@ -261,13 +122,108 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-base text-body;
+    @apply bg-background text-foreground;
   }
   html {
     @apply font-sans;
   }
-  /* انتقال ناعم عند تبديل الثيمات */
-  body, header, footer, aside, main, section {
-    transition: background-color 0.35s ease, border-color 0.35s ease, color 0.35s ease;
-  }
+}
+/* ============================================================
+   نظام الثيمات — متغيرات الألوان حسب data-mode (فاتح/غامق)
+   و data-palette (ذهبي / زمردي / نحاسي / فضي)
+   ============================================================ */
+@theme inline {
+  --color-base: var(--base);
+  --color-raised: var(--raised);
+  --color-deep: var(--deep);
+  --color-abyss: var(--abyss);
+  --color-hover: var(--hover);
+  --color-hover-soft: var(--hover-soft);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-body: var(--body);
+  --color-dim: var(--dim);
+  --color-accent: var(--accent);
+  --color-accent-400: var(--accent-400);
+  --color-accent-500: var(--accent-500);
+  --color-accent-600: var(--accent-600);
+  --color-accent-700: var(--accent-700);
+}
+
+/* ─── الذهبي كلاسيك (الافتراضي) ─── */
+:root,
+html[data-mode="dark"][data-palette="gold"] {
+  --base: #0f172a; --raised: #1e293b; --deep: #0b1120; --abyss: #020617;
+  --hover: rgba(255,255,255,0.08); --hover-soft: rgba(255,255,255,0.04);
+  --line: rgba(255,255,255,0.10); --line-soft: rgba(255,255,255,0.06);
+  --body: #f1f5f9; --dim: #94a3b8;
+  --accent: #f59e0b; --accent-400: #fbbf24; --accent-500: #f59e0b;
+  --accent-600: #d97706; --accent-700: #b45309;
+}
+html[data-mode="light"][data-palette="gold"] {
+  --base: #fdfbf7; --raised: #ffffff; --deep: #f1ece3; --abyss: #e7e0d3;
+  --hover: rgba(15,23,42,0.06); --hover-soft: rgba(15,23,42,0.03);
+  --line: rgba(15,23,42,0.12); --line-soft: rgba(15,23,42,0.07);
+  --body: #1e293b; --dim: #64748b;
+  --accent: #d97706; --accent-400: #f59e0b; --accent-500: #d97706;
+  --accent-600: #b45309; --accent-700: #92400e;
+}
+
+/* ─── الزمردي فاخر ─── */
+html[data-mode="dark"][data-palette="emerald"] {
+  --base: #0c2b26; --raised: #123c35; --deep: #081f1b; --abyss: #051511;
+  --hover: rgba(255,255,255,0.08); --hover-soft: rgba(255,255,255,0.04);
+  --line: rgba(255,255,255,0.10); --line-soft: rgba(255,255,255,0.06);
+  --body: #e7f5f0; --dim: #8fb5aa;
+  --accent: #10b981; --accent-400: #34d399; --accent-500: #10b981;
+  --accent-600: #059669; --accent-700: #047857;
+}
+html[data-mode="light"][data-palette="emerald"] {
+  --base: #f4faf8; --raised: #ffffff; --deep: #e2efe9; --abyss: #d3e6dd;
+  --hover: rgba(17,51,44,0.06); --hover-soft: rgba(17,51,44,0.03);
+  --line: rgba(17,51,44,0.12); --line-soft: rgba(17,51,44,0.07);
+  --body: #11332c; --dim: #4e7266;
+  --accent: #047857; --accent-400: #059669; --accent-500: #047857;
+  --accent-600: #036848; --accent-700: #025239;
+}
+
+/* ─── النحاسي دافئ ─── */
+html[data-mode="dark"][data-palette="copper"] {
+  --base: #2b190d; --raised: #3e2513; --deep: #1f1108; --abyss: #140b05;
+  --hover: rgba(255,255,255,0.08); --hover-soft: rgba(255,255,255,0.04);
+  --line: rgba(255,255,255,0.10); --line-soft: rgba(255,255,255,0.06);
+  --body: #f7ede4; --dim: #b79d8a;
+  --accent: #cd6f2b; --accent-400: #e08a44; --accent-500: #cd6f2b;
+  --accent-600: #a8581f; --accent-700: #8a4617;
+}
+html[data-mode="light"][data-palette="copper"] {
+  --base: #fbf5ef; --raised: #ffffff; --deep: #f0e2d5; --abyss: #e4d0bd;
+  --hover: rgba(51,33,15,0.06); --hover-soft: rgba(51,33,15,0.03);
+  --line: rgba(51,33,15,0.12); --line-soft: rgba(51,33,15,0.07);
+  --body: #33210f; --dim: #7d5c40;
+  --accent: #a8581f; --accent-400: #cd6f2b; --accent-500: #a8581f;
+  --accent-600: #8a4617; --accent-700: #6d3712;
+}
+
+/* ─── الفضي أنيق ─── */
+html[data-mode="dark"][data-palette="mono"] {
+  --base: #1d1d24; --raised: #2a2a33; --deep: #141419; --abyss: #0d0d11;
+  --hover: rgba(255,255,255,0.08); --hover-soft: rgba(255,255,255,0.04);
+  --line: rgba(255,255,255,0.10); --line-soft: rgba(255,255,255,0.06);
+  --body: #f4f4f5; --dim: #a1a1aa;
+  --accent: #a1a1aa; --accent-400: #c4c4cc; --accent-500: #a1a1aa;
+  --accent-600: #84848d; --accent-700: #62626b;
+}
+html[data-mode="light"][data-palette="mono"] {
+  --base: #fafafa; --raised: #ffffff; --deep: #efeff1; --abyss: #e2e2e6;
+  --hover: rgba(39,39,42,0.06); --hover-soft: rgba(39,39,42,0.03);
+  --line: rgba(39,39,42,0.12); --line-soft: rgba(39,39,42,0.07);
+  --body: #27272a; --dim: #71717a;
+  --accent: #52525b; --accent-400: #71717a; --accent-500: #52525b;
+  --accent-600: #3f3f46; --accent-700: #27272a;
+}
+
+/* انتقال ناعم عند تبديل الثيم */
+html[data-mode], html[data-palette] {
+  transition: background-color 0.25s ease, color 0.25s ease;
 }

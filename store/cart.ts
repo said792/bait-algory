@@ -15,6 +15,7 @@ export interface CartItem {
 interface CartStore {
   items: CartItem[];
   addItem: (item: CartItem) => void;
+  addToCart: (item: CartItem) => void;
   removeItem: (id: string) => void;
   updateQuantity: (id: string, quantity: number) => void;
   clearCart: () => void;
@@ -56,6 +57,9 @@ export const useCart = create<CartStore>()(
       },
 
       clearCart: () => set({ items: [] }),
+
+      // اسم بديل مطابق للاستخدام في بطاقات المنتجات
+      addToCart: (item) => get().addItem(item),
 
       getTotalPrice: () => {
         return get().items.reduce((total, item) => total + item.price * item.quantity, 0);

@@ -5,7 +5,6 @@ import { useState, useEffect } from "react";
 import { ChevronLeft, Percent, Save, Search, Package, CheckCircle2, AlertTriangle } from "lucide-react";
 import Link from "next/link";
 import { supabase } from "@/lib/supabase/client";
-import { toast } from "sonner";
 
 interface Product {
   id: string;
@@ -35,7 +34,7 @@ export default function DiscountsPage() {
       try {
         const { data, error } = await supabase
           .from("products")
-          .select("*, categories(name)")
+          .select("*")
           .order("created_at", { ascending: false });
 
         if (error) throw error;
@@ -47,8 +46,6 @@ export default function DiscountsPage() {
         setLoading(false);
       }
     };
-
-    fetchProducts();
   }, []);
 
   // معالجة اختيار المنتج (إضافة/إزالة ID)
@@ -87,11 +84,11 @@ export default function DiscountsPage() {
   // دالة تطبيق وحفظ الخصومات
   const handleApplyDiscounts = async () => {
     if (selectedIds.size === 0) {
-      toast.error("يرجى اختيار منتج واحد على الأقل");
+      alert("يرجى اختيار منتج واحد على الأقل");
       return;
     }
     if (discountPercentage <= 0) {
-      toast.error("يرجى إدخال نسبة خصم صحيحة");
+      alert("يرجى إدخال نسبة خصم صحيحة");
       return;
     }
 
@@ -99,7 +96,8 @@ export default function DiscountsPage() {
 
     setSaving(true);
     
-    // تحديث سعر الخصم لكل منتج مباشرة في قاعدة البيانات
+    // نقوم بإرسال طلب تحديث لكل منتج
+    // تحديث سعر الخصم مباشرة في قاعدة البيانات لكل منتج
     const updatePromises = Array.from(selectedIds).map(async (id) => {
       const product = products.find(p => p.id === id);
       if (!product) return;
@@ -113,48 +111,45 @@ export default function DiscountsPage() {
     });
 
     try {
-      const results = await Promise.all(updatePromises);
-      const hasError = results.some(r => r && r.error);
-      if (hasError) throw new Error("بعض المنتجات فشل تحديثها");
-
-      toast.success("تم تطبيق الخصومات بنجاح!");
-
+      await Promise.all(updatePromises);
+      alert("تم تطبيق الخصومات بنجاح!");
+      
       // إعادة تحميل المنتجات لتحديث الأسعار في الواجهة
-      const { data } = await supabase
+      const { data: refreshed } = await supabase
         .from("products")
-        .select("*, categories(name)")
+        .select("*")
         .order("created_at", { ascending: false });
-      setProducts(data || []);
-
+      setProducts(refreshed || []);
+      
       setSelectedIds(new Set()); // إفراغ الاختيار
       setDiscountPercentage(0); // تصفير النسبة
     } catch (error) {
       console.error(error);
-      toast.error("حدث خطأ أثناء التحديث، يرجى المحاولة مرة أخرى.");
+      alert("حدث خطأ أثناء التحديث، يرجى المحاولة مرة أخرى.");
     } finally {
       setSaving(false);
     }
   };
 
   return (
-    <main className="min-h-screen bg-[#fdfbf7] font-sans text-stone-800">
+    <main className="min-h-screen bg-base font-sans text-body">
       <div className="max-w-7xl mx-auto px-6 md:px-10 py-8">
         
         {/* Header */}
-        <header className="flex items-center justify-between mb-8 border-b border-stone-200 pb-6">
+        <header className="flex items-center justify-between mb-8 border-b border-line pb-6">
           <div className="flex items-center gap-4">
-            <Link href="/admin/products" className="p-2 hover:bg-stone-100 rounded-full transition">
+            <Link href="/admin/products" className="p-2 hover:bg-hover-soft rounded-full transition">
               <ChevronLeft size={24} />
             </Link>
             <div>
-              <h1 className="text-3xl font-serif font-bold text-stone-900">إدارة العروض والخصومات</h1>
-              <p className="text-stone-500 text-sm mt-1">طبق خصومات جماعية على المنتجات بسهولة</p>
+              <h1 className="text-3xl font-serif font-bold text-body">إدارة العروض والخصومات</h1>
+              <p className="text-dim text-sm mt-1">طبق خصومات جماعية على المنتجات بسهولة</p>
             </div>
           </div>
         </header>
 
         {/* شريط التحكم العلو (Sticky) */}
-        <div className="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm mb-8 sticky top-4 z-10">
+        <div className="bg-raised p-6 rounded-2xl border border-line shadow-sm mb-8 sticky top-4 z-10">
           <div className="flex flex-col md:flex-row gap-6 items-center justify-between">
             
             {/* إدخال نسبة الخصم */}
@@ -167,26 +162,26 @@ export default function DiscountsPage() {
                   placeholder="نسبة %"
                   value={discountPercentage === 0 ? "" : discountPercentage}
                   onChange={(e) => setDiscountPercentage(Number(e.target.value))}
-                  className="w-full pl-10 pr-4 py-3 bg-amber-50 border border-amber-200 rounded-xl text-lg font-bold text-amber-900 focus:ring-2 focus:ring-amber-500 outline-none transition-all"
+                  className="w-full pl-10 pr-4 py-3 bg-accent/10 border border-accent/30 rounded-xl text-lg font-bold text-accent-700 focus:ring-2 focus:ring-accent outline-none transition-all"
                 />
-                <div className="absolute left-3 top-1/2 -translate-y-1/2 text-amber-500">
+                <div className="absolute left-3 top-1/2 -translate-y-1/2 text-accent-500">
                   <Percent size={18} />
                 </div>
               </div>
-              <div className="text-sm text-stone-500 font-medium hidden md:block">
+              <div className="text-sm text-dim font-medium hidden md:block">
                 قم بتحديد النسبة المئوية للعرض
               </div>
             </div>
 
             {/* أزرار التحكم */}
             <div className="flex items-center gap-4 w-full md:w-auto justify-end">
-              <div className="text-sm font-bold text-stone-700 whitespace-nowrap bg-stone-100 px-3 py-2 rounded-lg">
-                <span className="text-amber-600 text-lg">{selectedIds.size}</span> منتج محدد
+              <div className="text-sm font-bold text-body whitespace-nowrap bg-hover-soft px-3 py-2 rounded-lg">
+                <span className="text-accent-600 text-lg">{selectedIds.size}</span> منتج محدد
               </div>
               
               <button
                 onClick={toggleSelectAll}
-                className="px-4 py-2.5 bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold rounded-xl transition-colors"
+                className="px-4 py-2.5 bg-hover-soft hover:bg-hover text-body font-bold rounded-xl transition-colors"
               >
                 {filteredProducts.length > 0 && selectedIds.size === filteredProducts.length ? "إلغاء الكل" : "اختيار الكل"}
               </button>
@@ -194,7 +189,7 @@ export default function DiscountsPage() {
               <button
                 onClick={handleApplyDiscounts}
                 disabled={selectedIds.size === 0 || saving || discountPercentage <= 0}
-                className="flex items-center gap-2 px-6 py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl transition-all shadow-lg shadow-amber-200 disabled:opacity-50 disabled:cursor-not-allowed hover:-translate-y-0.5"
+                className="flex items-center gap-2 px-6 py-2.5 bg-accent-600 hover:bg-accent-700 text-white font-bold rounded-xl transition-all shadow-lg shadow-accent-500/25 disabled:opacity-50 disabled:cursor-not-allowed hover:-translate-y-0.5"
               >
                 {saving ? (
                   <>
@@ -215,29 +210,29 @@ export default function DiscountsPage() {
         {/* البحث */}
         <div className="mb-6 relative max-w-md">
           <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-            <Search size={20} className="text-stone-400" />
+            <Search size={20} className="text-dim" />
           </div>
           <input
             type="text"
             placeholder="ابحث عن منتج بالاسم..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full bg-white border border-stone-200 rounded-xl pr-10 pl-4 py-3 outline-none focus:ring-2 focus:ring-amber-500 transition-all"
+            className="w-full bg-raised border border-line rounded-xl pr-10 pl-4 py-3 outline-none focus:ring-2 focus:ring-accent transition-all"
           />
         </div>
 
         {/* جدول المنتجات */}
         {loading ? (
-          <div className="text-center py-20 text-stone-400 flex flex-col items-center">
-            <div className="w-10 h-10 border-4 border-stone-200 border-t-amber-500 rounded-full animate-spin mb-4"></div>
+          <div className="text-center py-20 text-dim flex flex-col items-center">
+            <div className="w-10 h-10 border-4 border-line border-t-accent rounded-full animate-spin mb-4"></div>
             جاري تحميل المنتجات...
           </div>
         ) : (
           <div className="space-y-4">
             {filteredProducts.length === 0 ? (
-              <div className="text-center py-12 bg-white rounded-2xl border border-dashed border-stone-300">
-                <Package size={48} className="mx-auto text-stone-300 mb-4" />
-                <p className="text-stone-500 font-bold">لا توجد منتجات</p>
+              <div className="text-center py-12 bg-raised rounded-2xl border border-dashed border-line">
+                <Package size={48} className="mx-auto text-dim mb-4" />
+                <p className="text-dim font-bold">لا توجد منتجات</p>
               </div>
             ) : (
               filteredProducts.map((product) => {
@@ -260,20 +255,20 @@ export default function DiscountsPage() {
                     key={product.id}
                     onClick={() => toggleSelect(product.id)}
                     className={`
-                      relative group p-4 rounded-2xl border transition-all duration-200 cursor-pointer bg-white flex items-center gap-6
-                      ${isSelected ? 'border-amber-500 ring-1 ring-amber-200 bg-amber-50/30 shadow-md' : 'border-stone-200 hover:border-amber-300 hover:shadow-sm'}
+                      relative group p-4 rounded-2xl border transition-all duration-200 cursor-pointer bg-raised flex items-center gap-6
+                      ${isSelected ? 'border-accent ring-1 ring-accent/30 bg-accent/30 shadow-md' : 'border-line hover:border-accent/40 hover:shadow-sm'}
                     `}
                   >
                     {/* Checkbox */}
                     <div className={`
                       w-7 h-7 rounded-lg border-2 flex items-center justify-center transition-colors shrink-0
-                      ${isSelected ? 'bg-amber-500 border-amber-500 text-white' : 'border-stone-300 text-transparent group-hover:border-amber-400'}
+                      ${isSelected ? 'bg-accent/100 border-accent text-white' : 'border-line text-transparent group-hover:border-accent/60'}
                     `}>
                       <CheckCircle2 size={16} />
                     </div>
 
                     {/* صورة المنتج */}
-                    <div className="w-24 h-24 bg-stone-100 rounded-xl overflow-hidden shrink-0 border border-stone-200 relative">
+                    <div className="w-24 h-24 bg-hover-soft rounded-xl overflow-hidden shrink-0 border border-line relative">
                       <img src={product.image || "/placeholder.png"} alt={product.name} className="w-full h-full object-cover" />
                       {/* شارة إذا كان عليه خصم أصلاً */}
                       {hasExistingDiscount && (
@@ -285,8 +280,8 @@ export default function DiscountsPage() {
 
                     {/* تفاصيل المنتج */}
                     <div className="flex-1 min-w-0">
-                      <h3 className="text-lg font-bold text-stone-900 truncate mb-1">{product.name}</h3>
-                      <span className="text-xs font-medium text-stone-500 uppercase tracking-wider">
+                      <h3 className="text-lg font-bold text-body truncate mb-1">{product.name}</h3>
+                      <span className="text-xs font-medium text-dim uppercase tracking-wider">
                         {product.category || product.categories?.name || "عام"}
                       </span>
                     </div>
@@ -296,24 +291,24 @@ export default function DiscountsPage() {
                       
                       {/* السعر الأصلي */}
                       <div className="text-right">
-                        <span className="text-xs text-stone-400 block mb-1">السعر الأساسي</span>
-                        <span className={`font-bold text-sm transition-all ${finalPriceToShow ? 'text-red-400 line-through' : 'text-stone-900'}`}>
+                        <span className="text-xs text-dim block mb-1">السعر الأساسي</span>
+                        <span className={`font-bold text-sm transition-all ${finalPriceToShow ? 'text-red-400 line-through' : 'text-body'}`}>
                           {product.price.toLocaleString()} ج.م
                         </span>
                       </div>
 
                       {/* سعر العرض */}
                       <div className="text-right min-w-30">
-                        <span className="text-xs text-amber-600 block mb-1 font-bold">
+                        <span className="text-xs text-accent-600 block mb-1 font-bold">
                           {hasExistingDiscount ? "سعر الخصم الحالي" : "سعر العرض المقترح"}
                         </span>
                         <span className="text-xl font-black">
                           {finalPriceToShow ? (
-                            <span className={hasExistingDiscount ? "text-green-700" : "text-amber-700"}>
+                            <span className={hasExistingDiscount ? "text-green-700" : "text-accent-700"}>
                               {finalPriceToShow.toLocaleString()} ج.م
                             </span>
                           ) : (
-                            <span className="text-stone-300">-</span>
+                            <span className="text-dim">-</span>
                           )}
                         </span>
                       </div>

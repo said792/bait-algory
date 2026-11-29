@@ -3,6 +3,7 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
+import { supabase } from "@/lib/supabase/client";
 import { 
   ArrowRight, 
   UploadCloud, 
@@ -12,8 +13,6 @@ import {
   Layers,
   Loader2
 } from "lucide-react";
-import { supabase } from "@/lib/supabase/client";
-import { toast } from "sonner";
 
 export default function NewProductPage() {
   const router = useRouter();
@@ -34,7 +33,7 @@ export default function NewProductPage() {
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState<string | null>(null);
 
-  // جلب الفئات (مباشر من Supabase)
+  // جلب الفئات
   useEffect(() => {
     supabase
       .from("categories")
@@ -69,73 +68,73 @@ export default function NewProductPage() {
     setLoading(true);
 
     try {
-      // 1) رفع الصورة إلى Supabase Storage
-      let imagePath = "";
-      if (file && file.size > 0) {
-        const fileExt = file.name.split(".").pop();
-        const fileName = `${Math.random()}.${fileExt}`;
+      let imageUrl: string | null = null;
 
+      // رفع الصورة إلى Supabase Storage (إن وُجدت)
+      if (file) {
+        const ext = file.name.split(".").pop() || "jpg";
+        const filePath = `products/${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
         const { error: uploadError } = await supabase.storage
           .from("products")
-          .upload(fileName, file);
+          .upload(filePath, file, { upsert: true });
 
-        if (uploadError) throw new Error("فشل رفع الصورة");
+        if (uploadError) throw uploadError;
 
-        const { data: publicUrlData } = supabase.storage
+        const { data: urlData } = supabase.storage
           .from("products")
-          .getPublicUrl(fileName);
-        imagePath = publicUrlData.publicUrl;
+          .getPublicUrl(filePath);
+        imageUrl = urlData?.publicUrl || null;
       }
 
-      // 2) حفظ المنتج في قاعدة البيانات
-      const { error: dbError } = await supabase.from("products").insert({
+      // إدراج المنتج في قاعدة البيانات
+      const { error: insertError } = await supabase.from("products").insert({
         name: formData.name,
         description: formData.description,
-        price: parseFloat(formData.price),
-        discount_price: formData.discount_price ? parseFloat(formData.discount_price) : null,
-        quantity: parseInt(formData.quantity) || 0,
-        category_id: formData.category_id,
+        price: Number(formData.price),
+        discount_price: formData.discount_price ? Number(formData.discount_price) : null,
+        quantity: Number(formData.quantity) || 0,
+        category_id: formData.category_id || null,
         subcategory_id: formData.subcategory_id || null,
-        image: imagePath,
-        in_stock: (parseInt(formData.quantity) || 0) > 0,
+        image: imageUrl,
+        images: imageUrl ? [imageUrl] : [],
       });
 
-      if (dbError) throw dbError;
+      if (insertError) throw insertError;
 
-      toast.success("تم إضافة المنتج بنجاح!");
+      alert("تم إضافة المنتج بنجاح!");
       router.push("/admin/products");
     } catch (error: any) {
-      console.error("Add product error:", error);
-      toast.error("حدث خطأ أثناء الإضافة", { description: error?.message || "يرجى المحاولة مرة أخرى" });
+      console.error("Add Product Error:", error);
+      alert("حدث خطأ أثناء الإضافة: " + (error?.message || "خطأ غير معروف"));
     }
     setLoading(false);
   };
 
   return (
-    <main className="min-h-screen bg-[#fdfbf7] font-sans text-stone-800 pb-12">
+    <main className="min-h-screen bg-base font-sans text-body pb-12">
       <div className="max-w-4xl mx-auto px-6 md:px-10 py-8">
         
         {/* Header */}
-        <header className="flex items-center gap-4 mb-8 border-b border-stone-200 pb-6">
+        <header className="flex items-center gap-4 mb-8 border-b border-line pb-6">
           <button 
             onClick={() => router.back()}
-            className="flex items-center gap-2 text-stone-600 hover:text-amber-700 transition-colors font-medium px-4 py-2 rounded-lg hover:bg-stone-100"
+            className="flex items-center gap-2 text-dim hover:text-accent-700 transition-colors font-medium px-4 py-2 rounded-lg hover:bg-hover-soft"
           >
             <ArrowRight size={18} />
             <span>عودة</span>
           </button>
           <div>
-            <h1 className="text-3xl font-serif font-bold text-stone-900">إضافة منتج جديد</h1>
-            <p className="text-stone-500 text-sm mt-1">أضف قطعة أثرية أو تحفة إلى المخزون</p>
+            <h1 className="text-3xl font-serif font-bold text-body">إضافة منتج جديد</h1>
+            <p className="text-dim text-sm mt-1">أضف قطعة أثرية أو تحفة إلى المخزون</p>
           </div>
         </header>
 
         <form onSubmit={handleSubmit} className="space-y-8">
           
           {/* قسم الصورة */}
-          <div className="bg-white p-8 rounded-2xl border border-stone-200 shadow-sm">
-            <label className="block text-lg font-bold font-serif text-stone-800 mb-4 items-center gap-2">
-              <ImageIcon size={20} className="text-amber-600" />
+          <div className="bg-raised p-8 rounded-2xl border border-line shadow-sm">
+            <label className="block text-lg font-bold font-serif text-body mb-4 items-center gap-2">
+              <ImageIcon size={20} className="text-accent-600" />
               صورة المنتج
             </label>
             <div className="relative group">
@@ -147,7 +146,7 @@ export default function NewProductPage() {
                 accept="image/*" 
               />
               <div className={`border-2 rounded-xl p-10 text-center transition-all duration-200 flex flex-col items-center justify-center
-                ${preview ? 'border-stone-200 bg-white' : 'border-dashed border-stone-300 group-hover:border-amber-400 group-hover:bg-amber-50/30'}
+                ${preview ? 'border-line bg-raised' : 'border-dashed border-line group-hover:border-accent/60 group-hover:bg-accent/20'}
               `}>
                 {preview ? (
                   <div className="relative w-full max-w-md aspect-video">
@@ -156,7 +155,7 @@ export default function NewProductPage() {
                       alt="Preview" 
                       className="w-full h-full object-contain rounded-lg" 
                     />
-                    <div className="absolute inset-0 bg-stone-900/0 group-hover:bg-stone-900/20 transition-all rounded-lg flex items-center justify-center">
+                    <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-all rounded-lg flex items-center justify-center">
                       <p className="text-white opacity-0 group-hover:opacity-100 bg-black/50 px-4 py-2 rounded-full text-sm font-medium">
                         <UploadCloud size={16} className="inline-block ml-2" />
                         تغيير الصورة
@@ -164,11 +163,11 @@ export default function NewProductPage() {
                     </div>
                   </div>
                 ) : (
-                  <div className="flex flex-col items-center text-stone-400">
-                    <div className="w-16 h-16 bg-stone-100 rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                      <UploadCloud size={32} className="text-stone-500 group-hover:text-amber-500" />
+                  <div className="flex flex-col items-center text-dim">
+                    <div className="w-16 h-16 bg-hover-soft rounded-full flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                      <UploadCloud size={32} className="text-dim group-hover:text-accent-500" />
                     </div>
-                    <p className="font-bold text-stone-600">اضغط لرفع صورة</p>
+                    <p className="font-bold text-dim">اضغط لرفع صورة</p>
                     <p className="text-xs mt-1">أو اسحب الملف وأفلته هنا</p>
                   </div>
                 )}
@@ -181,30 +180,30 @@ export default function NewProductPage() {
             
             {/* المعلومات الأساسية */}
             <div className="lg:col-span-2 space-y-6">
-              <div className="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
-                <h3 className="font-bold text-stone-800 mb-4 border-b border-stone-100 pb-2">المعلومات الأساسية</h3>
+              <div className="bg-raised p-6 rounded-2xl border border-line shadow-sm">
+                <h3 className="font-bold text-body mb-4 border-b border-line-soft pb-2">المعلومات الأساسية</h3>
                 
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-sm font-medium text-stone-600 mb-1.5">اسم المنتج</label>
+                    <label className="block text-sm font-medium text-dim mb-1.5">اسم المنتج</label>
                     <input
                       type="text"
                       placeholder="مثال: نجف كريستالي عتيق من البورصة"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       required
-                      className="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-amber-500 transition-all font-sans"
+                      className="w-full bg-hover-soft border border-line rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-accent transition-all font-sans"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-medium text-stone-600 mb-1.5">الوصف التفصيلي</label>
+                    <label className="block text-sm font-medium text-dim mb-1.5">الوصف التفصيلي</label>
                     <textarea
                       rows={6}
                       placeholder="اكتب وصفاً دقيقاً للحالة والمواد المستخدمة والتاريخ..."
                       value={formData.description}
                       onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                      className="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-amber-500 transition-all resize-none"
+                      className="w-full bg-hover-soft border border-line rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-accent transition-all resize-none"
                     />
                   </div>
                 </div>
@@ -213,16 +212,16 @@ export default function NewProductPage() {
 
             {/* الأسعار والفئات */}
             <div className="space-y-6">
-              <div className="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
-                <h3 className="font-bold text-stone-800 mb-4 border-b border-stone-100 pb-2">التسعير والمخزون</h3>
+              <div className="bg-raised p-6 rounded-2xl border border-line shadow-sm">
+                <h3 className="font-bold text-body mb-4 border-b border-line-soft pb-2">التسعير والمخزون</h3>
                 <div className="space-y-4">
                   
                   {/* السعر الأصلي */}
                   <div>
-                    <label className="block text-xs font-bold text-stone-500 uppercase mb-1.5">السعر الأصلي (ج.م)</label>
+                    <label className="block text-xs font-bold text-dim uppercase mb-1.5">السعر الأصلي (ج.م)</label>
                     <div className="relative">
                       <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-                        <Hash size={16} className="text-stone-400" />
+                        <Hash size={16} className="text-dim" />
                       </div>
                       <input
                         type="number"
@@ -230,42 +229,42 @@ export default function NewProductPage() {
                         value={formData.price}
                         onChange={(e) => setFormData({ ...formData, price: e.target.value })}
                         required
-                        className="w-full bg-stone-50 border border-stone-200 rounded-xl pr-10 pl-4 py-3 outline-none focus:ring-2 focus:ring-amber-500 font-bold text-lg"
+                        className="w-full bg-hover-soft border border-line rounded-xl pr-10 pl-4 py-3 outline-none focus:ring-2 focus:ring-accent font-bold text-lg"
                       />
                     </div>
                   </div>
 
                   {/* سعر الخصم (الجديد) */}
                   <div>
-                    <label className="block text-xs font-bold text-amber-600 uppercase mb-1.5">سعر العرض/الخصم (اختياري)</label>
-                    <p className="text-[10px] text-stone-400 mb-1">إذا تم ملء هذا الحقل، سيظهر السعر الجديد وسيتم شطب القديم</p>
+                    <label className="block text-xs font-bold text-accent-600 uppercase mb-1.5">سعر العرض/الخصم (اختياري)</label>
+                    <p className="text-[10px] text-dim mb-1">إذا تم ملء هذا الحقل، سيظهر السعر الجديد وسيتم شطب القديم</p>
                     <div className="relative">
                       <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-                        <Tag size={16} className="text-amber-400" />
+                        <Tag size={16} className="text-accent-400" />
                       </div>
                       <input
                         type="number"
                         placeholder="اتركه فارغاً إذا لا يوجد خصم"
                         value={formData.discount_price}
                         onChange={(e) => setFormData({ ...formData, discount_price: e.target.value })}
-                        className="w-full bg-amber-50 border border-amber-200 rounded-xl pr-10 pl-4 py-3 outline-none focus:ring-2 focus:ring-amber-500 font-bold text-lg text-amber-800"
+                        className="w-full bg-accent/10 border border-accent/30 rounded-xl pr-10 pl-4 py-3 outline-none focus:ring-2 focus:ring-accent font-bold text-lg text-accent-700"
                       />
                     </div>
                   </div>
 
                   {/* الكمية */}
                   <div>
-                    <label className="block text-xs font-bold text-stone-500 uppercase mb-1.5">الكمية المتاحة</label>
+                    <label className="block text-xs font-bold text-dim uppercase mb-1.5">الكمية المتاحة</label>
                     <div className="relative">
                       <div className="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
-                        <Layers size={16} className="text-stone-400" />
+                        <Layers size={16} className="text-dim" />
                       </div>
                       <input
                         type="number"
                         placeholder="1"
                         value={formData.quantity}
                         onChange={(e) => setFormData({ ...formData, quantity: e.target.value })}
-                        className="w-full bg-stone-50 border border-stone-200 rounded-xl pr-10 pl-4 py-3 outline-none focus:ring-2 focus:ring-amber-500"
+                        className="w-full bg-hover-soft border border-line rounded-xl pr-10 pl-4 py-3 outline-none focus:ring-2 focus:ring-accent"
                       />
                     </div>
                   </div>
@@ -274,13 +273,13 @@ export default function NewProductPage() {
               </div>
 
               {/* الفئات */}
-              <div className="bg-white p-6 rounded-2xl border border-stone-200 shadow-sm">
-                <h3 className="font-bold text-stone-800 mb-4 border-b border-stone-100 pb-2">التصنيف</h3>
+              <div className="bg-raised p-6 rounded-2xl border border-line shadow-sm">
+                <h3 className="font-bold text-body mb-4 border-b border-line-soft pb-2">التصنيف</h3>
                 <div className="space-y-4">
                   <div>
-                    <label className="block text-xs font-bold text-stone-500 uppercase mb-1.5">الفئة الرئيسية</label>
+                    <label className="block text-xs font-bold text-dim uppercase mb-1.5">الفئة الرئيسية</label>
                     <select 
-                      className="w-full bg-stone-50 border border-stone-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-amber-500 appearance-none cursor-pointer"
+                      className="w-full bg-hover-soft border border-line rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-accent appearance-none cursor-pointer"
                       value={formData.category_id}
                       onChange={(e) => setFormData({ ...formData, category_id: e.target.value })}
                       required
@@ -293,12 +292,12 @@ export default function NewProductPage() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-stone-500 uppercase mb-1.5">الفئة الفرعية</label>
+                    <label className="block text-xs font-bold text-dim uppercase mb-1.5">الفئة الفرعية</label>
                     <select 
                       className={`w-full rounded-xl px-4 py-3 outline-none transition-colors appearance-none cursor-pointer
                         ${formData.category_id 
-                          ? 'bg-stone-50 border border-stone-200 focus:ring-2 focus:ring-amber-500' 
-                          : 'bg-stone-100 border-stone-200 text-stone-400 cursor-not-allowed'
+                          ? 'bg-hover-soft border border-line focus:ring-2 focus:ring-accent' 
+                          : 'bg-hover-soft border-line text-dim cursor-not-allowed'
                         }
                       `}
                       value={formData.subcategory_id}
@@ -324,7 +323,7 @@ export default function NewProductPage() {
             <button
               type="submit"
               disabled={loading}
-              className="flex items-center gap-2 px-8 py-3.5 bg-stone-900 hover:bg-stone-800 text-white rounded-xl font-bold shadow-lg shadow-stone-900/20 transition-all transform hover:-translate-y-0.5 disabled:opacity-70 disabled:cursor-not-allowed"
+              className="flex items-center gap-2 px-8 py-3.5 bg-accent-600 hover:bg-accent-700 text-white rounded-xl font-bold shadow-lg shadow-accent-600/25 transition-all transform hover:-translate-y-0.5 disabled:opacity-70 disabled:cursor-not-allowed"
             >
               {loading ? (
                 <>

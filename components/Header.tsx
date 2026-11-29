@@ -78,7 +78,8 @@ export default function Header() {
             href="/"
             onClick={handleLogoTap}
             className="flex items-center gap-3 group shrink-0"
-          >            <div className="w-12 h-12 rounded-full bg-hover-soft border border-line flex items-center justify-center overflow-hidden group-hover:scale-110 transition">
+          >
+            <div className="w-12 h-12 rounded-full bg-hover-soft border border-line flex items-center justify-center overflow-hidden group-hover:scale-110 transition">
               <img src="/logo.png" alt="شعار الامين لصناعة النجف" className="w-full h-full object-contain" />
             </div>
             <span className="text-xl lg:text-2xl font-black text-transparent bg-clip-text bg-linear-to-r from-amber-200 via-amber-400 to-amber-600 drop-shadow-sm whitespace-nowrap">

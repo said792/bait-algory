@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Header from "@/components/Header";
 import { supabase } from "@/lib/supabase/client";
 import ProductCard from "@/app/products/product-card";
 import Link from "next/link";
@@ -79,8 +78,7 @@ export default function ProductsPage() {
     : allProducts.filter((product) => product.categories?.id === selectedCategoryId);
 
   return (
-    <div className="min-h-screen bg-base pt-28 pb-20">
-      <Header />
+    <div className="min-h-screen bg-[#0f172a] pt-28 pb-20">
       <div className="container mx-auto px-4 max-w-7xl">
         
         {/* رأس الصفحة */}
@@ -90,7 +88,7 @@ export default function ProductsPage() {
               <ChevronLeft size={20} className="group-hover:-translate-x-1 transition" />
               <span>العودة للرئيسية</span>
             </Link>
-            <h1 className="text-4xl md:text-5xl font-black text-body">
+            <h1 className="text-4xl md:text-5xl font-black text-white">
               تشكيلة <span className="text-transparent bg-clip-text bg-linear-to-r from-amber-300 to-amber-600">المنتجات</span>
             </h1>
             <p className="text-gray-400">
@@ -123,9 +121,9 @@ export default function ProductsPage() {
             ))}
           </div>
         ) : (
-          <div className="text-center py-32 bg-deep rounded-3xl border border-dashed border-line">
+          <div className="text-center py-32 bg-[#0b1120] rounded-3xl border border-dashed border-white/10">
             <div className="text-6xl mb-4">🕸️</div>
-            <h3 className="text-xl font-bold text-body mb-2">لا توجد منتجات في هذا القسم</h3>
+            <h3 className="text-xl font-bold text-white mb-2">لا توجد منتجات في هذا القسم</h3>
             <button 
               onClick={() => setSelectedCategoryId("all")}
               className="text-amber-500 hover:text-amber-400 font-medium underline"
@@ -147,15 +145,15 @@ export default function ProductsPage() {
       )}
 
       {/* القائمة المنزلقة */}
-      <div className={`fixed top-0 right-0 h-full w-80 bg-raised shadow-2xl z-50 transform transition-transform duration-300 ease-in-out border-l border-line ${isFilterOpen ? "translate-x-0" : "translate-x-full"}`}>
+      <div className={`fixed top-0 right-0 h-full w-80 bg-[#1e293b] shadow-2xl z-50 transform transition-transform duration-300 ease-in-out border-l border-white/10 ${isFilterOpen ? "translate-x-0" : "translate-x-full"}`}>
         
         {/* رأس القائمة */}
-        <div className="flex items-center justify-between p-6 border-b border-line">
-          <h2 className="text-xl font-bold text-body flex items-center gap-2">
+        <div className="flex items-center justify-between p-6 border-b border-white/10">
+          <h2 className="text-xl font-bold text-white flex items-center gap-2">
             <List size={20} className="text-amber-500" />
             الأقسام
           </h2>
-          <button onClick={() => setIsFilterOpen(false)} className="text-gray-400 hover:text-body">
+          <button onClick={() => setIsFilterOpen(false)} className="text-gray-400 hover:text-white">
             <X size={24} />
           </button>
         </div>
@@ -177,7 +175,7 @@ export default function ProductsPage() {
                 setSelectedCategoryId("all");
                 setIsFilterOpen(false);
               }}
-              className={`w-full flex items-center justify-between p-4 rounded-xl transition duration-200 group ${selectedCategoryId === "all" ? "bg-amber-600 text-white shadow-lg shadow-amber-500/20" : "bg-deep text-gray-400 hover:bg-hover hover:text-white"}`}
+              className={`w-full flex items-center justify-between p-4 rounded-xl transition duration-200 group ${selectedCategoryId === "all" ? "bg-amber-600 text-white shadow-lg shadow-amber-500/20" : "bg-[#0b1120] text-gray-400 hover:bg-white/10 hover:text-white"}`}
             >
               <span className="font-medium text-base">جميع المنتجات</span>
               {selectedCategoryId === "all" && <CheckCircle size={18} />}
@@ -192,7 +190,7 @@ export default function ProductsPage() {
                   setSelectedCategoryId(cat.id);
                   setIsFilterOpen(false);
                 }}
-                className={`w-full flex items-center justify-between p-4 rounded-xl transition duration-200 group ${selectedCategoryId === cat.id ? "bg-amber-600 text-white shadow-lg shadow-amber-500/20" : "bg-deep text-gray-400 hover:bg-hover hover:text-white"}`}
+                className={`w-full flex items-center justify-between p-4 rounded-xl transition duration-200 group ${selectedCategoryId === cat.id ? "bg-amber-600 text-white shadow-lg shadow-amber-500/20" : "bg-[#0b1120] text-gray-400 hover:bg-white/10 hover:text-white"}`}
               >
                 <span className="font-medium text-base truncate">{cat.name}</span>
                 {selectedCategoryId === cat.id && <CheckCircle size={18} />}
@@ -202,13 +200,13 @@ export default function ProductsPage() {
         </div>
 
         {/* ذيل القائمة */}
-        <div className="absolute bottom-0 w-full p-6 border-t border-line bg-raised">
+        <div className="absolute bottom-0 w-full p-6 border-t border-white/10 bg-[#1e293b]">
           <button
             onClick={() => {
               setSelectedCategoryId("all");
               setIsFilterOpen(false);
             }}
-            className="w-full py-3 rounded-xl border border-line text-gray-300 hover:bg-hover-soft hover:text-body transition text-sm font-medium"
+            className="w-full py-3 rounded-xl border border-white/10 text-gray-300 hover:bg-white/5 hover:text-white transition text-sm font-medium"
           >
             إلغاء الفلتر
           </button>

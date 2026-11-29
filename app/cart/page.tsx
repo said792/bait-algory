@@ -2,7 +2,6 @@
 "use client";
 
 import Link from "next/link";
-import Header from "@/components/Header";
 import { useCart } from "@/store/cart";
 import { Button } from "@/components/ui/button";
 import { Minus, Plus, Trash2, ShoppingBag, ArrowLeft, ChevronRight } from "lucide-react";
@@ -19,13 +18,12 @@ export default function CartPage() {
   // حالة السلة فارغة
   if (items.length === 0) {
     return (
-      <main className="min-h-screen bg-base pt-28 pb-20 flex items-center justify-center">
-        <Header />
+      <main className="min-h-screen bg-[#0f172a] pt-28 pb-20 flex items-center justify-center">
         <div className="text-center max-w-md px-4">
           <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-amber-500/10 text-amber-500 mb-6">
             <ShoppingBag size={40} />
           </div>
-          <h1 className="text-2xl font-bold text-body mb-4">سلة المشتريات فارغة</h1>
+          <h1 className="text-2xl font-bold text-white mb-4">سلة المشتريات فارغة</h1>
           <p className="text-gray-400 mb-8">لم تقم بإضافة أي منتجات بعد. ابدأ الآن وتسوق من تشكيلتنا الفاخرة.</p>
           <Link href="/products">
             {/* ✅ تصحيح: bg-linear-to-r إلى bg-gradient-to-r */}
@@ -39,17 +37,16 @@ export default function CartPage() {
   }
 
   return (
-    <main className="min-h-screen bg-base pt-28 pb-20">
-      <Header />
+    <main className="min-h-screen bg-[#0f172a] pt-28 pb-20">
       <div className="container mx-auto px-4 max-w-7xl">
         
         {/* رأس الصفحة */}
         <div className="flex items-center gap-4 mb-8">
-          <Link href="/" className="p-3 bg-hover-soft hover:bg-hover rounded-full border border-line transition group">
-            <ArrowLeft className="text-gray-400 group-hover:text-body" size={24} />
+          <Link href="/" className="p-3 bg-white/5 hover:bg-white/10 rounded-full border border-white/10 transition group">
+            <ArrowLeft className="text-gray-400 group-hover:text-white" size={24} />
           </Link>
           <div>
-            <h1 className="text-3xl font-black text-body">سلة المشتريات</h1>
+            <h1 className="text-3xl font-black text-white">سلة المشتريات</h1>
             <p className="text-gray-400 text-sm">لديك {items.length} منتجات في السلة</p>
           </div>
         </div>
@@ -63,10 +60,10 @@ export default function CartPage() {
               const effectivePrice = item.discount_price ? Number(item.discount_price) : Number(item.price);
               
               return (
-                <div key={item.id} className="group bg-raised/50 backdrop-blur-md border border-line rounded-3xl p-4 md:p-6 flex flex-col md:flex-row items-center gap-6 hover:border-line-strong transition-all duration-300 shadow-lg">
+                <div key={item.id} className="group bg-[#1e293b]/50 backdrop-blur-md border border-white/10 rounded-3xl p-4 md:p-6 flex flex-col md:flex-row items-center gap-6 hover:border-white/20 transition-all duration-300 shadow-lg">
                   
                   {/* صورة المنتج */}
-                  <div className="w-full md:w-28 h-40 md:h-28 bg-deep rounded-2xl overflow-hidden relative shrink-0 border border-line-soft">
+                  <div className="w-full md:w-28 h-40 md:h-28 bg-[#0b1120] rounded-2xl overflow-hidden relative shrink-0 border border-white/5">
                     <img 
                       src={item.image} 
                       alt={item.name} 
@@ -76,7 +73,7 @@ export default function CartPage() {
 
                   {/* تفاصيل المنتج والسعر */}
                   <div className="flex-1 w-full text-center md:text-right">
-                    <h3 className="text-xl font-bold text-body mb-1 line-clamp-1">{item.name}</h3>
+                    <h3 className="text-xl font-bold text-white mb-1 line-clamp-1">{item.name}</h3>
                     
                     {/* منطق عرض السعر */}
                     <div className="flex flex-col gap-1">
@@ -100,17 +97,17 @@ export default function CartPage() {
                   </div>
 
                   {/* تحكم الكمية */}
-                  <div className="flex items-center gap-3 bg-deep p-2 rounded-xl border border-line-soft">
+                  <div className="flex items-center gap-3 bg-[#0b1120] p-2 rounded-xl border border-white/5">
                     <button
                       onClick={() => updateQuantity(item.id, item.quantity - 1)}
-                      className="w-10 h-10 flex items-center justify-center rounded-lg bg-hover-soft hover:bg-amber-500 hover:text-white text-gray-400 transition"
+                      className="w-10 h-10 flex items-center justify-center rounded-lg bg-white/5 hover:bg-amber-500 hover:text-white text-gray-400 transition"
                     >
                       <Minus size={18} />
                     </button>
-                    <span className="w-8 text-center font-bold text-body">{item.quantity}</span>
+                    <span className="w-8 text-center font-bold text-white">{item.quantity}</span>
                     <button
                       onClick={() => updateQuantity(item.id, item.quantity + 1)}
-                      className="w-10 h-10 flex items-center justify-center rounded-lg bg-hover-soft hover:bg-amber-500 hover:text-white text-gray-400 transition"
+                      className="w-10 h-10 flex items-center justify-center rounded-lg bg-white/5 hover:bg-amber-500 hover:text-white text-gray-400 transition"
                     >
                       <Plus size={18} />
                     </button>
@@ -131,22 +128,22 @@ export default function CartPage() {
 
           {/* ---------------- ملخص الطلب (Sidebar) ---------------- */}
           <div className="lg:col-span-1">
-            <div className="bg-raised/50 backdrop-blur-md border border-line rounded-3xl p-6 md:p-8 sticky top-28 shadow-2xl">
-              {/* ✅ تصحيح: text-black إلى text-body لكي يظهر على الخلفية الداكنة */}
-              <h2 className="text-2xl font-black text-body mb-6 pb-4 border-b border-line">ملخص الطلب</h2>
+            <div className="bg-[#1e293b]/50 backdrop-blur-md border border-white/10 rounded-3xl p-6 md:p-8 sticky top-28 shadow-2xl">
+              {/* ✅ تصحيح: text-black إلى text-white لكي يظهر على الخلفية الداكنة */}
+              <h2 className="text-2xl font-black text-white mb-6 pb-4 border-b border-white/10">ملخص الطلب</h2>
               
               <div className="space-y-4 mb-8">
                 <div className="flex justify-between text-gray-400">
                   <span>عدد المنتجات</span>
-                  <span className="text-body font-medium">{items.length}</span>
+                  <span className="text-white font-medium">{items.length}</span>
                 </div>
                 <div className="flex justify-between text-gray-400">
                   <span>رسوم الشحن</span>
-                  <span className="text-body font-medium">مجاني</span>
+                  <span className="text-white font-medium">مجاني</span>
                 </div>
               </div>
 
-              <div className="flex justify-between items-end mb-8 pt-4 border-t border-line">
+              <div className="flex justify-between items-end mb-8 pt-4 border-t border-white/10">
                 <span className="text-gray-300 font-medium">المجموع الكلي</span>
                 {/* ✅ استخدام القيمة المحسوبة */}
                 <span className="text-4xl font-black text-amber-400">{totalAmount.toLocaleString()} ج.م</span>
