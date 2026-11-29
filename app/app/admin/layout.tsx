@@ -63,6 +63,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <div className="p-6 border-b border-line text-center">
           <h2 className="text-xl font-bold text-body">لوحة التحكم</h2>
           <p className="text-xs text-dim mt-1">الامين لصناعة النجف</p>
+          <p className="text-[10px] text-dim mt-0.5">الإصدار v1.4</p>
         </div>
 
         <nav className="p-4 space-y-2 flex-1">

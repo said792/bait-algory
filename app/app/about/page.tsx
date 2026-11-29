@@ -262,7 +262,7 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="border-t border-white/5 pt-8 text-center text-gray-600 text-sm">
-            © {new Date().getFullYear()} الامين لصناعة النجف. جميع الحقوق محفوظة.
+            © {new Date().getFullYear()} الامين لصناعة النجف. جميع الحقوق محفوظة — الإصدار v1.4
           </div>
         </div>
       </footer>

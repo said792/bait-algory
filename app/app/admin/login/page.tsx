@@ -106,6 +106,7 @@ export default function AdminLoginPage() {
             </button>
           </form>
         </div>
+        <p className="text-center text-xs text-dim mt-4">الإصدار v1.4</p>
       </div>
     </main>
   );
