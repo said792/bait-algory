@@ -43,24 +43,24 @@ export default function AdminDashboard() {
 
   const getStatusIcon = (status: string) => {
     if (status === 'new' || status === 'pending') return <Clock className="w-4 h-4 text-blue-400" />;
-    if (status === 'processing' || status === 'shipped') return <ShoppingCart className="w-4 h-4 text-amber-400" />;
+    if (status === 'processing' || status === 'shipped') return <ShoppingCart className="w-4 h-4 text-accent-400" />;
     return <CheckCircle className="w-4 h-4 text-green-400" />;
   };
 
   return (
-    <main className="min-h-screen bg-[#0f172a] font-sans text-gray-100 p-6 md:p-10">
+    <main className="min-h-screen bg-base font-sans text-body p-6 md:p-10">
       <div className="max-w-7xl mx-auto space-y-8">
 
         {/* Header Section */}
-        <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-6 border-b border-white/10">
+        <header className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-6 border-b border-line">
           <div>
-            <h1 className="text-3xl md:text-4xl font-black text-white tracking-wide">
-              لوحة <span className="text-amber-500">التحكم</span>
+            <h1 className="text-3xl md:text-4xl font-black text-body tracking-wide">
+              لوحة <span className="text-accent-500">التحكم</span>
             </h1>
-            <p className="text-gray-400 mt-1">مرحباً بك في إدارة الامين لصناعة النجف</p>
+            <p className="text-dim mt-1">مرحباً بك في إدارة الامين لصناعة النجف</p>
           </div>
 
-          <Link href="/" className="flex items-center gap-2 text-gray-400 hover:text-amber-400 transition-colors font-medium px-4 py-2 rounded-lg hover:bg-white/5 border border-white/10">
+          <Link href="/" className="flex items-center gap-2 text-dim hover:text-accent transition-colors font-medium px-4 py-2 rounded-lg hover:bg-hover border border-line">
             <ArrowLeft size={20} />
             <span>العودة للموقع</span>
           </Link>
@@ -69,8 +69,8 @@ export default function AdminDashboard() {
         {loading ? (
           <div className="flex items-center justify-center py-32">
             <div className="text-center">
-              <Loader2 size={44} className="animate-spin text-amber-500 mx-auto mb-4" />
-              <p className="text-gray-400">جاري تحميل إحصائيات المتجر...</p>
+              <Loader2 size={44} className="animate-spin text-accent-500 mx-auto mb-4" />
+              <p className="text-dim">جاري تحميل إحصائيات المتجر...</p>
             </div>
           </div>
         ) : (
@@ -83,7 +83,7 @@ export default function AdminDashboard() {
               value={productsCount || 0}
               description="اضغط للإدارة"
               icon={<Package size={24} />}
-              color="bg-amber-500/10 text-amber-500 border-amber-500/20"
+              color="bg-accent/10 text-accent-500 border-accent/20"
               trend="متوفر"
             />
           </Link>
@@ -111,14 +111,14 @@ export default function AdminDashboard() {
 
         {/* Welcome Banner Section */}
         <section className="relative bg-linear-to-br from-[#1e1b4b] to-[#0f172a] rounded-3xl p-8 md:p-12 text-white shadow-2xl overflow-hidden border border-white/10">
-          <div className="absolute right-0 top-0 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
-          <div className="absolute left-0 bottom-0 text-amber-500/5 transform -rotate-12">
+          <div className="absolute right-0 top-0 w-64 h-64 bg-accent/10 rounded-full blur-3xl -mr-20 -mt-20"></div>
+          <div className="absolute left-0 bottom-0 text-accent-500/5 transform -rotate-12">
             <FolderTree size={300} />
           </div>
 
           <div className="relative z-10 max-w-2xl">
-            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-400 text-xs font-bold tracking-wider mb-4">
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+            <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-accent-400 text-xs font-bold tracking-wider mb-4">
+              <span className="w-1.5 h-1.5 rounded-full bg-accent-400 animate-pulse"></span>
               المتجر يعمل بكفاءة
             </span>
 
@@ -126,12 +126,12 @@ export default function AdminDashboard() {
               أهلاً بك في لوحة التحكم
             </h2>
 
-            <p className="text-gray-400 leading-relaxed mb-8">
+            <p className="text-dim leading-relaxed mb-8">
               هنا يمكنك الإشراف على كنوز المتجر. تابع مخزون النجف الكريستالي، أدر طلبات التحف العتيقة، وتفقد أدوات المنزل العصرية.
             </p>
 
             <div className="flex flex-wrap gap-4">
-              <Link href="/admin/products" className="px-6 py-3 bg-linear-to-r from-amber-600 to-amber-800 hover:from-amber-500 hover:to-amber-700 text-white rounded-xl font-bold transition-all duration-300 hover:shadow-[0_0_20px_rgba(245,158,11,0.4)] flex items-center gap-2">
+              <Link href="/admin/products" className="px-6 py-3 bg-linear-to-r from-accent-600 to-accent-700 hover:from-accent-500 hover:to-accent-700 text-white rounded-xl font-bold transition-all duration-300 hover:shadow-[0_0_20px_rgba(245,158,11,0.4)] flex items-center gap-2">
                 <Package size={20} />
                 <span>إدارة المنتجات</span>
               </Link>
@@ -146,8 +146,8 @@ export default function AdminDashboard() {
         {/* Recent Activity / Quick Links Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Quick Links */}
-          <div className="bg-[#1e293b]/50 backdrop-blur-md rounded-2xl border border-white/10 p-6">
-            <h3 className="text-lg font-bold text-white mb-4 border-b border-white/10 pb-3">
+          <div className="bg-raised backdrop-blur-md rounded-2xl border border-line p-6">
+            <h3 className="text-lg font-bold text-body mb-4 border-b border-line pb-3">
               روابط سريعة
             </h3>
             <div className="space-y-3">
@@ -173,10 +173,10 @@ export default function AdminDashboard() {
           </div>
 
           {/* Quick Overview Table */}
-          <div className="bg-[#1e293b]/50 backdrop-blur-md rounded-2xl border border-white/10 p-6 overflow-hidden flex flex-col">
-            <div className="flex justify-between items-center mb-4 pb-3 border-b border-white/10">
-              <h3 className="text-lg font-bold text-white">آخر الطلبات</h3>
-              <Link href="/admin/orders" className="text-sm text-amber-500 hover:text-amber-400 font-medium">عرض الكل</Link>
+          <div className="bg-raised backdrop-blur-md rounded-2xl border border-line p-6 overflow-hidden flex flex-col">
+            <div className="flex justify-between items-center mb-4 pb-3 border-b border-line">
+              <h3 className="text-lg font-bold text-body">آخر الطلبات</h3>
+              <Link href="/admin/orders" className="text-sm text-accent hover:text-accent-400 font-medium">عرض الكل</Link>
             </div>
             <div className="space-y-4 overflow-y-auto max-h-70 pr-2">
               {recentOrders && recentOrders.length > 0 ? (
@@ -192,7 +192,7 @@ export default function AdminDashboard() {
                   />
                 ))
               ) : (
-                <div className="text-center py-10 text-gray-500">
+                <div className="text-center py-10 text-dim">
                   لا توجد طلبات حديثة
                 </div>
               )}
@@ -219,19 +219,19 @@ interface StatCardProps {
 
 function StatCard({ title, value, description, icon, color, trend }: StatCardProps) {
   return (
-    <div className="group bg-[#1e293b]/50 backdrop-blur-md p-6 rounded-2xl border border-white/10 hover:border-white/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl relative overflow-hidden h-full cursor-pointer">
+    <div className="group bg-raised backdrop-blur-md p-6 rounded-2xl border border-line hover:border-accent/40 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl relative overflow-hidden h-full cursor-pointer">
       <div className="flex justify-between items-start mb-4">
-        <div className={`p-3 rounded-xl ${color} transition-colors group-hover:text-white`}>
+        <div className={`p-3 rounded-xl ${color} transition-colors`}>
           {icon}
         </div>
-        <span className="text-xs font-bold text-amber-500 bg-amber-500/10 px-2 py-1 rounded-full flex items-center gap-1 border border-amber-500/20">
+        <span className="text-xs font-bold text-accent-500 bg-accent/10 px-2 py-1 rounded-full flex items-center gap-1 border border-accent/20">
           <TrendingUp size={12} /> {trend}
         </span>
       </div>
       <div>
-        <p className="text-gray-400 text-sm font-medium">{title}</p>
-        <h3 className="text-4xl font-black text-white mt-1 mb-1 font-sans">{value}</h3>
-        <p className="text-xs text-gray-500">{description}</p>
+        <p className="text-dim text-sm font-medium">{title}</p>
+        <h3 className="text-4xl font-black text-body mt-1 mb-1 font-sans">{value}</h3>
+        <p className="text-xs text-dim">{description}</p>
       </div>
     </div>
   );
@@ -239,32 +239,32 @@ function StatCard({ title, value, description, icon, color, trend }: StatCardPro
 
 function QuickLink({ title, desc, icon, href }: { title: string; desc: string; icon: React.ReactNode; href: string }) {
   return (
-    <Link href={href} className="flex items-center gap-4 p-4 rounded-xl hover:bg-white/5 border border-white/5 hover:border-white/10 transition-all group">
-      <div className="w-12 h-12 rounded-full bg-[#0b1120] flex items-center justify-center text-gray-400 group-hover:bg-amber-600 group-hover:text-white transition-colors shrink-0 border border-white/10">
+    <Link href={href} className="flex items-center gap-4 p-4 rounded-xl hover:bg-hover-soft border border-line-soft hover:border-line transition-all group">
+      <div className="w-12 h-12 rounded-full bg-hover-soft flex items-center justify-center text-dim group-hover:bg-accent-600 group-hover:text-white transition-colors shrink-0 border border-line">
         {icon}
       </div>
       <div className="flex-1">
-        <h4 className="font-bold text-white text-sm group-hover:text-amber-400">{title}</h4>
-        <p className="text-xs text-gray-500">{desc}</p>
+        <h4 className="font-bold text-body text-sm group-hover:text-accent">{title}</h4>
+        <p className="text-xs text-dim">{desc}</p>
       </div>
-      <MoreHorizontal size={18} className="text-gray-600 group-hover:text-white" />
+      <MoreHorizontal size={18} className="text-dim group-hover:text-accent" />
     </Link>
   );
 }
 
 function ActivityItem({ href, name, time, status, amount, getStatusIcon }: any) {
   return (
-    <Link href={href} className="flex items-center justify-between p-3 rounded-lg hover:bg-white/5 transition-colors border-b border-white/5 last:border-0 group">
+    <Link href={href} className="flex items-center justify-between p-3 rounded-lg hover:bg-hover-soft transition-colors border-b border-line-soft last:border-0 group">
       <div className="flex items-center gap-3">
-        <div className="bg-[#0b1120] p-2 rounded-full border border-white/10">
+        <div className="bg-hover-soft p-2 rounded-full border border-line">
           {getStatusIcon(status)}
         </div>
         <div>
-          <p className="text-sm font-semibold text-white group-hover:text-amber-400 transition-colors">{name}</p>
-          <p className="text-xs text-gray-500">{time}</p>
+          <p className="text-sm font-semibold text-body group-hover:text-accent transition-colors">{name}</p>
+          <p className="text-xs text-dim">{time}</p>
         </div>
       </div>
-      <span className="text-xs font-bold text-amber-400 bg-amber-500/10 px-2 py-1 rounded-md border border-amber-500/20">
+      <span className="text-xs font-bold text-accent bg-accent/10 px-2 py-1 rounded-md border border-accent/20">
         {amount}
       </span>
     </Link>

@@ -42,15 +42,15 @@ export function OrderStatusUpdater({ orderId, currentStatus }: any) {
       description: "تم استلام الطلب ولم يتم المعالجة بعد",
       icon: <Package size={20} />, 
       activeClasses: "border-sky-500 bg-sky-50/50 ring-1 ring-sky-200 text-sky-700",
-      inactiveClasses: "border-stone-200 hover:border-stone-300 hover:bg-stone-50 text-stone-500"
+      inactiveClasses: "border-line hover:border-line hover:bg-hover-soft text-dim"
     },
     { 
       value: "processing", 
       label: "جاري التحضير", 
       description: "الطلب قيد التجهيز والشحن",
       icon: <Truck size={20} />, 
-      activeClasses: "border-amber-500 bg-amber-50/50 ring-1 ring-amber-200 text-amber-700",
-      inactiveClasses: "border-stone-200 hover:border-stone-300 hover:bg-stone-50 text-stone-500"
+      activeClasses: "border-accent bg-accent/10 ring-1 ring-accent/30 text-accent-700",
+      inactiveClasses: "border-line hover:border-line hover:bg-hover-soft text-dim"
     },
     { 
       value: "delivered", 
@@ -58,7 +58,7 @@ export function OrderStatusUpdater({ orderId, currentStatus }: any) {
       description: "وصل الطلب للعميل بنجاح",
       icon: <Home size={20} />, 
       activeClasses: "border-emerald-500 bg-emerald-50/50 ring-1 ring-emerald-200 text-emerald-700",
-      inactiveClasses: "border-stone-200 hover:border-stone-300 hover:bg-stone-50 text-stone-500"
+      inactiveClasses: "border-line hover:border-line hover:bg-hover-soft text-dim"
     },
     { 
       value: "cancelled", 
@@ -66,15 +66,15 @@ export function OrderStatusUpdater({ orderId, currentStatus }: any) {
       description: "تم إلغاء هذا الطلب",
       icon: <XCircle size={20} />, 
       activeClasses: "border-rose-500 bg-rose-50/50 ring-1 ring-rose-200 text-rose-700",
-      inactiveClasses: "border-stone-200 hover:border-stone-300 hover:bg-stone-50 text-stone-500"
+      inactiveClasses: "border-line hover:border-line hover:bg-hover-soft text-dim"
     },
   ];
 
   return (
-    <div className="bg-white rounded-2xl border border-stone-200 shadow-sm p-6">
-      <div className="flex items-center justify-between mb-4 pb-2 border-b border-stone-100">
-        <h3 className="font-serif font-bold text-lg text-stone-800">تحديث حالة الطلب</h3>
-        {isPending && <Loader2 className="animate-spin text-amber-500" size={20} />}
+    <div className="bg-raised rounded-2xl border border-line shadow-sm p-6">
+      <div className="flex items-center justify-between mb-4 pb-2 border-b border-line-soft">
+        <h3 className="font-serif font-bold text-lg text-body">تحديث حالة الطلب</h3>
+        {isPending && <Loader2 className="animate-spin text-accent-500" size={20} />}
       </div>
 
       <div className="space-y-3">
@@ -92,7 +92,7 @@ export function OrderStatusUpdater({ orderId, currentStatus }: any) {
               `}
             >
               {/* أيقونة الحالة */}
-              <div className={`p-2 rounded-lg transition-colors ${isActive ? 'bg-white' : 'bg-stone-100 group-hover:bg-white'}`}>
+              <div className={`p-2 rounded-lg transition-colors ${isActive ? 'bg-raised' : 'bg-hover-soft group-hover:bg-raised'}`}>
                 <span className={isActive ? 'opacity-100' : 'opacity-60 group-hover:opacity-100'}>
                   {opt.icon}
                 </span>
@@ -100,7 +100,7 @@ export function OrderStatusUpdater({ orderId, currentStatus }: any) {
 
               {/* النصوص */}
               <div className="text-right flex-1">
-                <h4 className={`font-bold text-sm transition-colors ${isActive ? 'text-stone-900' : 'text-stone-600'}`}>
+                <h4 className={`font-bold text-sm transition-colors ${isActive ? 'text-body' : 'text-dim'}`}>
                   {opt.label}
                 </h4>
                 <p className={`text-xs mt-0.5 ${isActive ? 'opacity-80' : 'opacity-60'}`}>
@@ -111,7 +111,7 @@ export function OrderStatusUpdater({ orderId, currentStatus }: any) {
               {/* أيقونة علامة الصح للنشط */}
               <div className={`
                 w-6 h-6 rounded-full flex items-center justify-center transition-all duration-300
-                ${isActive ? 'bg-current text-white scale-100' : 'bg-stone-200 text-transparent scale-50'}
+                ${isActive ? 'bg-current text-white scale-100' : 'bg-hover text-transparent scale-50'}
               `}>
                 <CheckCircle size={14} fill="currentColor" />
               </div>

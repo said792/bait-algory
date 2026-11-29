@@ -1,12 +1,12 @@
 #!/bin/bash
 # build_apk.sh — بناء تطبيق أندرويد كامل يدوياً بدون Gradle
-# التطبيق: الامين لصناعة النجف — com.alameen.najaf — v1.2
+# التطبيق: الامين لصناعة النجف — com.alameen.najaf — v1.3
 set -e
 
 SDK=/home/z/my-project/android-sdk
 APP=/home/z/my-project/android/app
 BUILD=/home/z/my-project/android/build
-OUT_APK=/home/z/my-project/download/AlAmeen-Najaf-v1.2.apk
+OUT_APK=/home/z/my-project/download/AlAmeen-Najaf-v1.3.apk
 
 BT=$SDK/build-tools/34.0.0
 PLATFORM=$SDK/platforms/android-34/android.jar

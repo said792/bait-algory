@@ -28,28 +28,28 @@ export function ProductsTable({ initialProducts }: { initialProducts: any[] }) {
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+    <div className="bg-raised rounded-2xl border border-line shadow-sm overflow-hidden">
       {/* رأس الجدول */}
       <table className="w-full text-right">
-        <thead className="bg-stone-50/80 border-b border-stone-200">
+        <thead className="bg-hover-soft/80 border-b border-line">
           <tr>
-            <th className="p-4 font-bold text-xs uppercase text-stone-500 tracking-wider">المنتج</th>
-            <th className="p-4 font-bold text-xs uppercase text-stone-500 tracking-wider">الفئة</th>
-            <th className="p-4 font-bold text-xs uppercase text-stone-500 tracking-wider">السعر</th>
-            <th className="p-4 font-bold text-xs uppercase text-stone-500 tracking-wider">المخزون</th>
-            <th className="p-4 font-bold text-xs uppercase text-stone-500 tracking-wider">الحالة</th>
-            <th className="p-4 font-bold text-xs uppercase text-stone-500 tracking-wider text-center">الإجراءات</th>
+            <th className="p-4 font-bold text-xs uppercase text-dim tracking-wider">المنتج</th>
+            <th className="p-4 font-bold text-xs uppercase text-dim tracking-wider">الفئة</th>
+            <th className="p-4 font-bold text-xs uppercase text-dim tracking-wider">السعر</th>
+            <th className="p-4 font-bold text-xs uppercase text-dim tracking-wider">المخزون</th>
+            <th className="p-4 font-bold text-xs uppercase text-dim tracking-wider">الحالة</th>
+            <th className="p-4 font-bold text-xs uppercase text-dim tracking-wider text-center">الإجراءات</th>
           </tr>
         </thead>
         
-        <tbody className="divide-y divide-stone-100">
+        <tbody className="divide-y divide-line-soft">
           {products.length > 0 ? (
             products.map((product: any) => (
-              <tr key={product.id} className="hover:bg-stone-50 transition-colors group">
+              <tr key={product.id} className="hover:bg-hover-soft transition-colors group">
                 {/* عمود المنتج (اسم + صورة مصغرة) */}
                 <td className="p-4">
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-stone-100 border border-stone-200 overflow-hidden relative shrink-0">
+                    <div className="w-10 h-10 rounded-lg bg-hover-soft border border-line overflow-hidden relative shrink-0">
                       {product.image ? (
                         <img 
                           src={product.image} 
@@ -57,12 +57,12 @@ export function ProductsTable({ initialProducts }: { initialProducts: any[] }) {
                           className="w-full h-full object-cover"
                         />
                       ) : (
-                        <div className="w-full h-full flex items-center justify-center text-stone-300">
+                        <div className="w-full h-full flex items-center justify-center text-dim">
                           <Package size={20} />
                         </div>
                       )}
                     </div>
-                    <span className="font-bold text-stone-800 line-clamp-1">
+                    <span className="font-bold text-body line-clamp-1">
                       {product.name || product.title}
                     </span>
                   </div>
@@ -70,21 +70,21 @@ export function ProductsTable({ initialProducts }: { initialProducts: any[] }) {
 
                 {/* عمود الفئة */}
                 <td className="p-4">
-                  <div className="text-sm text-stone-600">
-                    <span className="font-medium text-stone-900">{product.categories?.name}</span>
+                  <div className="text-sm text-dim">
+                    <span className="font-medium text-body">{product.categories?.name}</span>
                     {product.subcategories?.name && (
-                      <span className="text-stone-400 mr-1">/ {product.subcategories.name}</span>
+                      <span className="text-dim mr-1">/ {product.subcategories.name}</span>
                     )}
                   </div>
                 </td>
 
                 {/* عمود السعر */}
                 <td className="p-4">
-                  <span className="font-bold text-amber-700">{product.price} ج.م</span>
+                  <span className="font-bold text-accent-700">{product.price} ج.م</span>
                 </td>
 
                 {/* عمود الكمية */}
-                <td className="p-4 text-sm text-stone-600 font-medium">
+                <td className="p-4 text-sm text-dim font-medium">
                   {product.quantity}
                 </td>
 
@@ -109,7 +109,7 @@ export function ProductsTable({ initialProducts }: { initialProducts: any[] }) {
                     {/* زر التعديل */}
                     <Link 
                       href={`/admin/products/edit?id=${product.id}`} 
-                      className="p-2 text-stone-500 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition-colors border border-transparent hover:border-amber-200"
+                      className="p-2 text-dim hover:text-accent-600 hover:bg-accent/10 rounded-lg transition-colors border border-transparent hover:border-accent/30"
                       title="تعديل"
                     >
                       <Pencil size={18} />
@@ -118,7 +118,7 @@ export function ProductsTable({ initialProducts }: { initialProducts: any[] }) {
                     {/* زر الحذف */}
                     <button 
                       onClick={() => handleDelete(product.id)} 
-                      className="p-2 text-stone-500 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors border border-transparent hover:border-red-200"
+                      className="p-2 text-dim hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors border border-transparent hover:border-red-200"
                       title="حذف"
                     >
                       <Trash2 size={18} />
@@ -129,7 +129,7 @@ export function ProductsTable({ initialProducts }: { initialProducts: any[] }) {
             ))
           ) : (
              <tr>
-              <td colSpan={6} className="p-12 text-center text-stone-400">
+              <td colSpan={6} className="p-12 text-center text-dim">
                 لا توجد منتجات للعرض
               </td>
             </tr>

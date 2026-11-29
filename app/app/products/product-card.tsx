@@ -28,8 +28,9 @@ export default function ProductCard({ product }: ProductCardProps) {
       ? product.images[0]
       : product.image;
 
-  const handleAddToCart = (e: React.MouseEvent) => {
+  const handleAddToCart = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.preventDefault();
+    e.stopPropagation();
     addItem(product as any);
   };
 
@@ -49,6 +50,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 
         <div className="absolute inset-0 flex items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition duration-300 translate-y-4 group-hover:translate-y-0 z-20">
           <button
+            type="button"
             onClick={handleAddToCart}
             className="w-12 h-12 rounded-full bg-amber-500 text-white flex items-center justify-center hover:bg-amber-600 transition shadow-lg transform hover:scale-110"
           >
@@ -56,6 +58,8 @@ export default function ProductCard({ product }: ProductCardProps) {
           </button>
 
           <button
+            type="button"
+            onClick={(e) => e.stopPropagation()}
             className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-md text-white border border-white/20 flex items-center justify-center hover:bg-white/20 transition shadow-lg transform hover:scale-110"
           >
             <Eye size={20} />
@@ -80,6 +84,7 @@ export default function ProductCard({ product }: ProductCardProps) {
               <span className="text-xs text-gray-400 line-through font-medium">
                 {product.price.toLocaleString()} ج.م
               </span>
+
               <span className="text-xl font-black text-amber-500">
                 {product.discount_price.toLocaleString()}{" "}
                 <span className="text-sm font-normal text-white/50">

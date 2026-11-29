@@ -132,9 +132,9 @@ function EditProductContent() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-[#fdfbf7] flex items-center justify-center">
-        <div className="text-center text-stone-500">
-          <Loader2 size={40} className="animate-spin mx-auto mb-3 text-amber-600" />
+      <main className="min-h-screen bg-base flex items-center justify-center">
+        <div className="text-center text-dim">
+          <Loader2 size={40} className="animate-spin mx-auto mb-3 text-accent-600" />
           جاري تحميل بيانات المنتج...
         </div>
       </main>
@@ -143,13 +143,13 @@ function EditProductContent() {
 
   if (notFound) {
     return (
-      <main className="min-h-screen bg-[#fdfbf7] flex items-center justify-center p-4">
+      <main className="min-h-screen bg-base flex items-center justify-center p-4">
         <div className="text-center">
-          <Package size={48} className="mx-auto text-stone-300 mb-4" />
-          <p className="text-stone-600 font-bold text-lg mb-6">المنتج غير موجود</p>
+          <Package size={48} className="mx-auto text-dim mb-4" />
+          <p className="text-dim font-bold text-lg mb-6">المنتج غير موجود</p>
           <button
             onClick={() => router.push("/admin/products")}
-            className="inline-flex items-center gap-2 text-amber-700 font-bold hover:bg-amber-50 px-4 py-2 rounded-lg transition border border-stone-200 bg-white"
+            className="inline-flex items-center gap-2 text-accent-700 font-bold hover:bg-accent/10 px-4 py-2 rounded-lg transition border border-line bg-raised"
           >
             <ArrowRight size={18} />
             العودة للمنتجات
@@ -160,33 +160,33 @@ function EditProductContent() {
   }
 
   const inputCls =
-    "w-full border border-stone-200 rounded-xl px-4 py-3 text-stone-800 bg-stone-50 focus:bg-white focus:ring-1 focus:ring-amber-500 outline-none transition";
+    "w-full border border-line rounded-xl px-4 py-3 text-body bg-hover-soft focus:bg-raised focus:ring-1 focus:ring-accent outline-none transition";
 
   return (
-    <main className="min-h-screen bg-[#fdfbf7] font-sans text-stone-800 pb-12">
+    <main className="min-h-screen bg-base font-sans text-body pb-12">
       <div className="max-w-4xl mx-auto px-6 md:px-10 py-8">
 
         {/* Header */}
-        <header className="flex items-center gap-4 mb-8 border-b border-stone-200 pb-6">
+        <header className="flex items-center gap-4 mb-8 border-b border-line pb-6">
           <button
             onClick={() => router.push("/admin/products")}
-            className="flex items-center gap-2 text-stone-600 hover:text-amber-700 transition-colors font-medium px-4 py-2 rounded-lg hover:bg-stone-100"
+            className="flex items-center gap-2 text-dim hover:text-accent-700 transition-colors font-medium px-4 py-2 rounded-lg hover:bg-hover-soft"
           >
             <ArrowRight size={18} />
             <span>عودة للمنتجات</span>
           </button>
           <div>
-            <h1 className="text-3xl font-serif font-bold text-stone-900">تعديل المنتج</h1>
-            <p className="text-stone-500 text-sm mt-1">تحديث بيانات المنتج وصورته وأسعاره</p>
+            <h1 className="text-3xl font-serif font-bold text-body">تعديل المنتج</h1>
+            <p className="text-dim text-sm mt-1">تحديث بيانات المنتج وصورته وأسعاره</p>
           </div>
         </header>
 
         <form onSubmit={handleSubmit} className="space-y-8">
 
           {/* قسم الصورة */}
-          <div className="bg-white p-8 rounded-2xl border border-stone-200 shadow-sm">
-            <label className="block text-lg font-bold font-serif text-stone-800 mb-4 items-center gap-2">
-              <ImageIcon size={20} className="text-amber-600" />
+          <div className="bg-raised p-8 rounded-2xl border border-line shadow-sm">
+            <label className="block text-lg font-bold font-serif text-body mb-4 items-center gap-2">
+              <ImageIcon size={20} className="text-accent-600" />
               صورة المنتج
             </label>
             <div className="relative group">
@@ -197,7 +197,7 @@ function EditProductContent() {
                 accept="image/*"
               />
               <div className={`border-2 rounded-xl p-8 text-center transition-all duration-200 flex flex-col items-center justify-center
-                ${preview ? "border-stone-200 bg-white" : "border-dashed border-stone-300 group-hover:border-amber-400 group-hover:bg-amber-50/30"}
+                ${preview ? "border-line bg-raised" : "border-dashed border-line group-hover:border-accent/60 group-hover:bg-accent/20"}
               `}>
                 {preview || existingImage ? (
                   <div className="relative w-full max-w-md aspect-video">
@@ -206,15 +206,15 @@ function EditProductContent() {
                       alt="صورة المنتج"
                       className="w-full h-full object-contain rounded-lg"
                     />
-                    <p className="text-xs text-stone-400 mt-3">
+                    <p className="text-xs text-dim mt-3">
                       {file ? "صورة جديدة — سيتم الرفع عند الحفظ" : "الصورة الحالية — اختر صورة جديدة للاستبدال"}
                     </p>
                   </div>
                 ) : (
                   <>
-                    <UploadCloud size={40} className="text-stone-300 mb-3" />
-                    <p className="text-stone-500 font-medium">اضغط لاختيار صورة المنتج</p>
-                    <p className="text-xs text-stone-400 mt-1">PNG, JPG حتى 5MB</p>
+                    <UploadCloud size={40} className="text-dim mb-3" />
+                    <p className="text-dim font-medium">اضغط لاختيار صورة المنتج</p>
+                    <p className="text-xs text-dim mt-1">PNG, JPG حتى 5MB</p>
                   </>
                 )}
               </div>
@@ -222,9 +222,9 @@ function EditProductContent() {
           </div>
 
           {/* بيانات المنتج */}
-          <div className="bg-white p-8 rounded-2xl border border-stone-200 shadow-sm space-y-5">
+          <div className="bg-raised p-8 rounded-2xl border border-line shadow-sm space-y-5">
             <div>
-              <label className="block text-sm font-bold text-stone-700 mb-2">اسم المنتج</label>
+              <label className="block text-sm font-bold text-body mb-2">اسم المنتج</label>
               <input
                 type="text"
                 required
@@ -236,7 +236,7 @@ function EditProductContent() {
             </div>
 
             <div>
-              <label className="block text-sm font-bold text-stone-700 mb-2">وصف المنتج</label>
+              <label className="block text-sm font-bold text-body mb-2">وصف المنتج</label>
               <textarea
                 rows={4}
                 value={formData.description}
@@ -248,7 +248,7 @@ function EditProductContent() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
               <div>
-                <label className="block text-sm font-bold text-stone-700 mb-2">السعر (ج.م)</label>
+                <label className="block text-sm font-bold text-body mb-2">السعر (ج.م)</label>
                 <input
                   type="number"
                   required
@@ -260,7 +260,7 @@ function EditProductContent() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-bold text-stone-700 mb-2">سعر الخصم (اختياري)</label>
+                <label className="block text-sm font-bold text-body mb-2">سعر الخصم (اختياري)</label>
                 <input
                   type="number"
                   min="0"
@@ -272,7 +272,7 @@ function EditProductContent() {
                 />
               </div>
               <div>
-                <label className="block text-sm font-bold text-stone-700 mb-2">الكمية بالمخزون</label>
+                <label className="block text-sm font-bold text-body mb-2">الكمية بالمخزون</label>
                 <input
                   type="number"
                   min="0"
@@ -285,7 +285,7 @@ function EditProductContent() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div>
-                <label className="block text-sm font-bold text-stone-700 mb-2">الفئة الرئيسية</label>
+                <label className="block text-sm font-bold text-body mb-2">الفئة الرئيسية</label>
                 <select
                   value={formData.category_id}
                   onChange={(e) => setFormData({ ...formData, category_id: e.target.value, subcategory_id: "" })}
@@ -298,7 +298,7 @@ function EditProductContent() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-bold text-stone-700 mb-2">الفئة الفرعية</label>
+                <label className="block text-sm font-bold text-body mb-2">الفئة الفرعية</label>
                 <select
                   value={formData.subcategory_id}
                   onChange={(e) => setFormData({ ...formData, subcategory_id: e.target.value })}
@@ -318,7 +318,7 @@ function EditProductContent() {
           <button
             type="submit"
             disabled={saving}
-            className="w-full flex items-center justify-center gap-2 bg-amber-600 hover:bg-amber-500 text-white py-4 rounded-2xl font-bold shadow-lg shadow-amber-200 transition-all transform hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed"
+            className="w-full flex items-center justify-center gap-2 bg-accent-600 hover:bg-accent/100 text-white py-4 rounded-2xl font-bold shadow-lg shadow-accent-500/25 transition-all transform hover:-translate-y-0.5 disabled:opacity-60 disabled:cursor-not-allowed"
           >
             {saving ? (
               <>
@@ -341,8 +341,8 @@ function EditProductContent() {
 export default function EditProductPage() {
   return (
     <Suspense fallback={
-      <main className="min-h-screen bg-[#fdfbf7] flex items-center justify-center">
-        <Loader2 size={40} className="animate-spin text-amber-600" />
+      <main className="min-h-screen bg-base flex items-center justify-center">
+        <Loader2 size={40} className="animate-spin text-accent-600" />
       </main>
     }>
       <EditProductContent />
